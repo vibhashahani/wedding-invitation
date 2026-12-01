@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7eee2">
+<title>Vinayak & Priyasha — Wedding Invitation Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#70243a;--gold:#bd9864;--cream:#f7eee2}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#e9dece;color:#4b3329;font-family:'Cormorant Garamond',Georgia,serif}
+button{font:inherit}
+#stage{position:fixed;inset:0;overflow:hidden;perspective:1800px;background:#e8ddcf}
+.page{position:absolute;inset:0;overflow:hidden}
+#page-two{z-index:1;background:#ead8bf;opacity:0;transition:opacity .55s ease .25s}
+#page-two.visible{opacity:1}
+#page-two .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center;filter:saturate(1.02)}
+/* Warm, soft edge treatment keeps the portrait crop intentional on a phone. */
+#page-two:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(83,44,27,.06),transparent 18%,transparent 82%,rgba(83,44,27,.10))}
+#page-one{z-index:3;transform-origin:left center;transform-style:preserve-3d;backface-visibility:hidden;transition:transform 2.9s cubic-bezier(.58,.04,.23,1),filter 2.9s ease,box-shadow 2.9s ease;box-shadow:10px 0 32px rgba(49,30,18,.2);background:#f7eee2}
+#page-one img{width:100%;height:100%;object-fit:cover;display:block}
+#page-one.turning-forward{transform:rotateY(-105deg);filter:brightness(.82);box-shadow:40px 0 70px rgba(49,30,18,.28)}
+#page-one.turning-back{transform:rotateY(0deg)}
+#page-two.turning-back{z-index:4;transform-origin:right center;transform-style:preserve-3d;backface-visibility:hidden;transition:transform 2.8s cubic-bezier(.58,.04,.23,1);}
+#page-two.turning-back.flip{transform:rotateY(105deg)}
+#page-two.turning-back:not(.flip){transform:rotateY(0deg)}
+.tap-hint{position:absolute;z-index:5;left:0;right:0;bottom:max(32px,env(safe-area-inset-bottom));text-align:center;color:#15564e;font:600 11px Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;text-shadow:0 1px 8px white;pointer-events:none}
+#page-two .petals{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3}
+.petal{position:absolute;top:-8vh;width:10px;height:16px;border-radius:80% 0 80% 0;background:linear-gradient(135deg,#ffb4cb,#d94f83);opacity:0;filter:drop-shadow(0 2px 2px rgba(102,28,54,.16));animation:fall var(--dur) linear var(--delay) infinite;left:var(--x);transform:rotate(var(--rot))}
+@keyframes fall{0%{transform:translate3d(0,-8vh,0) rotate(0) scale(.7);opacity:0}8%{opacity:.85}50%{transform:translate3d(var(--drift),52vh,0) rotate(220deg) scale(1)}92%{opacity:.72}100%{transform:translate3d(calc(var(--drift)*-.45),112vh,0) rotate(520deg) scale(.65);opacity:0}}
+/* A gentle breeze effect, deliberately restrained so the invitation remains readable. */
+.flower-glow{position:absolute;z-index:2;inset:-2%;pointer-events:none;background:radial-gradient(ellipse at 12% 7%,rgba(255,220,231,.17),transparent 30%),radial-gradient(ellipse at 90% 10%,rgba(255,220,231,.15),transparent 26%);animation:breeze 5.8s ease-in-out infinite alternate}
+@keyframes breeze{from{transform:translateX(-.35%) rotate(-.12deg)}to{transform:translateX(.45%) rotate(.12deg)}}
+#page-controls{position:absolute;z-index:10;left:0;right:0;bottom:max(18px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:12px;pointer-events:none;opacity:0;transition:opacity .5s ease}
+#page-controls.show{opacity:1}
+.control{pointer-events:auto;border:1px solid rgba(155,116,67,.65);background:rgba(255,249,240,.9);color:#6d3340;border-radius:30px;padding:11px 18px;font:600 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 4px 18px rgba(56,34,19,.14);backdrop-filter:blur(8px)}
+#music-toggle{position:absolute;z-index:12;right:14px;top:max(14px,env(safe-area-inset-top));border:1px solid rgba(155,116,67,.7);border-radius:30px;background:rgba(255,249,240,.9);color:#6d4936;padding:9px 13px;font:600 10px Arial,sans-serif;letter-spacing:.06em;display:none}
+#music-toggle.show{display:block}
+#music-frame{position:fixed;width:1px;height:1px;left:-20px;top:-20px;opacity:.01;border:0;pointer-events:none}
+#page-two .page-label{position:absolute;z-index:4;top:max(16px,env(safe-area-inset-top));left:14px;color:#6c3b36;background:rgba(255,247,234,.76);border:1px solid rgba(178,137,83,.4);border-radius:20px;padding:7px 11px;font:10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;backdrop-filter:blur(6px)}
+@media(min-width:700px){#page-one img{object-fit:contain;background:#f7eee2}#page-two .art{object-fit:contain;background:#ead8bf}#page-two{background:radial-gradient(ellipse,#f7e8d5,#e6d2b9)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<iframe id="music-frame" title="Wedding music" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<main id="stage" aria-label="Interactive wedding invitation">
+  <section id="page-two" class="page" aria-label="Wedding announcement">
+    <img class="art" src="wedding-announcement-hd.png" alt="Vinayak and Priyasha wedding announcement, 14th and 15th February 2027">
+    <div class="flower-glow"></div>
+    <div class="petals" id="petals"></div>
+    <div class="page-label">The wedding celebration</div>
+  </section>
+  <section id="page-one" class="page" aria-label="Invitation cover">
+    <img src="opening-card.jpg" alt="A celebration of love — tap to open">
+    <div class="tap-hint">Tap anywhere to open</div>
+  </section>
+  <button id="music-toggle" type="button" aria-label="Toggle wedding music">♫ Music on</button>
+  <nav id="page-controls" aria-label="Invitation page navigation">
+    <button class="control" id="back-btn" type="button">‹ Cover</button>
+  </nav>
+</main>
+<script>
+(()=>{
+ const cover=document.getElementById('page-one'), second=document.getElementById('page-two');
+ const controls=document.getElementById('page-controls'), musicBtn=document.getElementById('music-toggle'), frame=document.getElementById('music-frame');
+ const videoId='zr2LK75_r94'; let page=1, busy=false, music=false;
+ const petals=document.getElementById('petals');
+ for(let i=0;i<18;i++){
+   const p=document.createElement('i'); p.className='petal';
+   p.style.setProperty('--x',(Math.random()*100)+'%'); p.style.setProperty('--dur',(8+Math.random()*9)+'s');
+   p.style.setProperty('--delay',(-Math.random()*16)+'s'); p.style.setProperty('--drift',(-55+Math.random()*110)+'px');
+   p.style.setProperty('--rot',(Math.random()*180)+'deg'); p.style.width=(7+Math.random()*7)+'px'; p.style.height=(11+Math.random()*9)+'px';
+   petals.appendChild(p);
+ }
+ function startMusic(){if(music)return;frame.src='https://www.youtube-nocookie.com/embed/'+videoId+'?autoplay=1&controls=0&loop=1&playlist='+videoId+'&playsinline=1&rel=0';music=true;musicBtn.textContent='♫ Music on';}
+ function stopMusic(){frame.src='about:blank';music=false;musicBtn.textContent='♫ Music off';}
+ function openPage(){if(busy||page===2)return;busy=true;startMusic();second.classList.add('visible');cover.classList.add('turning-forward');setTimeout(()=>{cover.style.display='none';page=2;busy=false;controls.classList.add('show');musicBtn.classList.add('show');},2920);}
+ function goBack(){if(busy||page===1)return;busy=true;cover.style.display='block';cover.classList.remove('turning-forward');void cover.offsetWidth;second.classList.remove('visible');setTimeout(()=>{page=1;busy=false;controls.classList.remove('show');musicBtn.classList.remove('show');},2850);}
+ cover.addEventListener('click',openPage);document.getElementById('back-btn').addEventListener('click',goBack);
+ musicBtn.addEventListener('click',()=>music?stopMusic():startMusic());
+})();
+</script>
+</body>
+</html>
